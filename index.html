@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Counter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Word Counter</h1>
+            <p>Count words in your text with advanced string manipulation</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <div class="input-tabs">
+                    <button class="tab-btn active" data-tab="text">Text Input</button>
+                    <button class="tab-btn" data-tab="file">File Upload</button>
+                </div>
+
+                <div class="tab-content active" id="text-tab">
+                    <textarea 
+                        id="text-input" 
+                        placeholder="Enter your text here or paste it from clipboard..."
+                        rows="10"
+                    ></textarea>
+                    <div class="input-controls">
+                        <button id="clear-text">Clear</button>
+                        <button id="save-text">Save to Local Storage</button>
+                        <button id="load-text">Load from Local Storage</button>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="file-tab">
+                    <div class="file-upload-area">
+                        <input type="file" id="file-input" accept=".txt,.text" hidden>
+                        <label for="file-input" class="file-upload-label">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <span>Click to upload a text file</span>
+                            <small>Supports .txt and .text files</small>
+                        </label>
+                    </div>
+                    <div id="file-info" class="file-info hidden">
+                        <p><strong>File:</strong> <span id="file-name"></span></p>
+                        <p><strong>Size:</strong> <span id="file-size"></span></p>
+                        <button id="remove-file">Remove File</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analysis-section">
+                <button id="count-words" class="count-btn">Count Words</button>
+                
+                <div id="results" class="results hidden">
+                    <div class="result-card">
+                        <h3>Word Count</h3>
+                        <span id="word-count" class="count-number">0</span>
+                    </div>
+                    <div class="result-card">
+                        <h3>Character Count</h3>
+                        <span id="char-count" class="count-number">0</span>
+                    </div>
+                    <div class="result-card">
+                        <h3>Sentence Count</h3>
+                        <span id="sentence-count" class="count-number">0</span>
+                    </div>
+                    <div class="result-card">
+                        <h3>Paragraph Count</h3>
+                        <span id="paragraph-count" class="count-number">0</span>
+                    </div>
+                </div>
+
+                <div id="word-details" class="word-details hidden">
+                    <h3>Word Analysis</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Average Word Length:</span>
+                            <span id="avg-word-length">0</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Longest Word:</span>
+                            <span id="longest-word">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Shortest Word:</span>
+                            <span id="shortest-word">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Unique Words:</span>
+                            <span id="unique-words">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="error-message" class="error-message hidden"></div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
